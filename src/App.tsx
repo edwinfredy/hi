@@ -4,12 +4,10 @@ function App() {
       <main>
         <h1>Hi, I'm Edwin.</h1>
 
-        <p>Crazy how we figured out how to make rocks 'think'.</p>
+        <p>Been tinkering with thinking rocks since 2014.</p>
 
         <p>
           I got my Master's Degree in Information Security.
-          <br />
-          Been tinkering with machines for about 12 years now.
           <br />
           Fan of all things that make the world tick.
         </p>
