@@ -23,13 +23,23 @@ function App() {
         </p>
 
         <p>
-          My most recent project:{' '}
+          My most recent projects:{' '}
+          <br />
+          A tool for visualizing star positions from Earth from a 3rd-person view:
           <a
             href="https://starring.edwinfredy.com"
             target="_blank"
             rel="noopener noreferrer"
           >
             starring.edwinfredy.com
+          </a>
+          A simple visualizer for understanding base64 encoding of text:
+          <a
+            href="https://viz64.edwinfredy.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            viz64.edwinfredy.com
           </a>
         </p>
 
