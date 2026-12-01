@@ -13,19 +13,15 @@ function App() {
         </p>
 
         <p>
-          So much would be different if Linus Torvalds had made different
-          choices.
-        </p>
-
-        <p>
           Trying to wrap my head around music theory and quantum
           electrodynamics in my free time.
         </p>
 
         <p>
           My most recent projects:{' '}
-          <br />
-          A tool for visualizing star positions from Earth from a 3rd-person view:
+        </p>
+        <p>
+          A tool for visualizing star positions from Earth from a 3rd-person view: 
           <a
             href="https://starring.edwinfredy.com"
             target="_blank"
@@ -34,7 +30,7 @@ function App() {
             starring.edwinfredy.com
           </a>
           <br />
-          A simple visualizer for understanding base64 encoding of text:
+          A simple visualizer for understanding base64 encoding of text: 
           <a
             href="https://viz64.edwinfredy.com"
             target="_blank"
