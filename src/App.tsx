@@ -21,7 +21,7 @@ function App() {
           My most recent projects:{' '}
         </p>
         <p>
-          A tool for visualizing star positions from Earth from a 3rd-person view: 
+          A tool for visualizing star positions from Earth from a 3rd-person view:&nbsp;
           <a
             href="https://starring.edwinfredy.com"
             target="_blank"
@@ -30,7 +30,7 @@ function App() {
             starring.edwinfredy.com
           </a>
           <br />
-          A simple visualizer for understanding base64 encoding of text: 
+          A simple visualizer for understanding base64 encoding of text:&nbsp;
           <a
             href="https://viz64.edwinfredy.com"
             target="_blank"
