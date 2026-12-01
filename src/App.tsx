@@ -33,6 +33,7 @@ function App() {
           >
             starring.edwinfredy.com
           </a>
+          <br />
           A simple visualizer for understanding base64 encoding of text:
           <a
             href="https://viz64.edwinfredy.com"
