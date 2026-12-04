@@ -4,7 +4,7 @@ function App() {
       <main className="page-layout">
         <aside className="profile">
           <img
-            src="/assets/image/Photo.png"
+            src="/assets/image/Photo.webp"
             alt="Edwin Fredy"
             className="profile-photo"
           />
