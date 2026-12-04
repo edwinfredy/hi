@@ -1,10 +1,12 @@
+import profilePhoto from '../assets/image/Photo.webp';
+
 function App() {
   return (
     <>
       <main className="page-layout">
         <aside className="profile">
           <img
-            src="/assets/image/Photo.webp"
+            src={profilePhoto}
             alt="Edwin Fredy"
             className="profile-photo"
           />
