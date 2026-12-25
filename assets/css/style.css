@@ -25,6 +25,22 @@ p {margin-bottom: 2em; }
   object-position: center 25%;
   border-radius: 100px;
 }
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.social-icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  fill: currentColor;
+}
 @media (max-width: 700px) {
   .page-layout {
     grid-template-columns: 1fr;
