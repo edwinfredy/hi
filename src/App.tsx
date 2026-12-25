@@ -1,9 +1,93 @@
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
 import profilePhoto from '../assets/image/Photo.webp';
 
 function App() {
+  const pageRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page) {
+      return;
+    }
+
+    const motion = gsap.matchMedia();
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      const photo = page.querySelector('.profile-photo');
+      const content = page.querySelectorAll('.content > *');
+      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      if (photo) {
+        intro.from(photo, {
+          autoAlpha: 0,
+          x: -24,
+          scale: 0.97,
+          duration: 0.8,
+        });
+      }
+
+      if (content.length > 0) {
+        intro.from(
+          content,
+          {
+            autoAlpha: 0,
+            y: 18,
+            duration: 0.65,
+            stagger: 0.1,
+          },
+          photo ? '-=0.4' : 0,
+        );
+      }
+
+      const links = Array.from(
+        page.querySelectorAll<HTMLAnchorElement>('.content a'),
+      );
+      const onEnter = (link: HTMLAnchorElement) => {
+        gsap.to(link, {
+          y: -3,
+          duration: 0.2,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
+      };
+      const onLeave = (link: HTMLAnchorElement) => {
+        gsap.to(link, {
+          y: 0,
+          duration: 0.2,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
+      };
+
+      const listeners = links.map((link) => {
+        const handleEnter = () => onEnter(link);
+        const handleLeave = () => onLeave(link);
+
+        link.addEventListener('mouseenter', handleEnter);
+        link.addEventListener('mouseleave', handleLeave);
+        link.addEventListener('focus', handleEnter);
+        link.addEventListener('blur', handleLeave);
+
+        return { link, handleEnter, handleLeave };
+      });
+
+      return () => {
+        listeners.forEach(({ link, handleEnter, handleLeave }) => {
+          link.removeEventListener('mouseenter', handleEnter);
+          link.removeEventListener('mouseleave', handleLeave);
+          link.removeEventListener('focus', handleEnter);
+          link.removeEventListener('blur', handleLeave);
+        });
+        gsap.killTweensOf(links);
+      };
+    });
+
+    return () => motion.revert();
+  }, []);
+
   return (
     <>
-      <main className="page-layout">
+      <main className="page-layout" ref={pageRef}>
         <aside className="profile">
           <img
             src={profilePhoto}
