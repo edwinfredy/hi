@@ -2,6 +2,21 @@ import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import profilePhoto from '../assets/image/Photo.webp';
 
+const projects = [
+  {
+    name: 'Starring',
+    description:
+      'A tool for visualizing star positions from Earth from a 3rd-person view.',
+    url: 'https://starring.edwinfredy.com',
+  },
+  {
+    name: 'Viz64',
+    description:
+      'A simple visualizer for understanding base64 encoding of text.',
+    url: 'https://viz64.edwinfredy.com',
+  },
+];
+
 function App() {
   const pageRef = useRef<HTMLElement>(null);
 
@@ -129,28 +144,24 @@ function App() {
             electrodynamics in my free time.
           </p>
 
-          <p>
-            My most recent projects:{' '}
-          </p>
-          <p>
-            A tool for visualizing star positions from Earth from a 3rd-person view:&nbsp;
-            <a
-              href="https://starring.edwinfredy.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              starring.edwinfredy.com
-            </a>
-            <br />
-            A simple visualizer for understanding base64 encoding of text:&nbsp;
-            <a
-              href="https://viz64.edwinfredy.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              viz64.edwinfredy.com
-            </a>
-          </p>
+          <section className="projects" aria-label="Recent projects">
+            <h2>My most recent projects</h2>
+            <div className="project-list">
+              {projects.map((project) => (
+                <article className="project-card" key={project.name}>
+                  <h3>{project.name}</h3>
+                  <p>{project.description}</p>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit {project.url.replace('https://', '')}
+                  </a>
+                </article>
+              ))}
+            </div>
+          </section>
 
           <p>Check out my links:</p>
 
