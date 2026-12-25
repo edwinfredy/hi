@@ -39,6 +39,23 @@ function App() {
         );
       }
 
+      if (photo) {
+        intro.fromTo(
+          photo,
+          { x: -4, y: -4, immediateRender: false },
+          {
+            x: 4,
+            y: 4,
+            scale: 1.015,
+            duration: 3.5,
+            ease: 'sine.inOut',
+            repeat: -1,
+            yoyo: true,
+          },
+          '+=0.2',
+        );
+      }
+
       const links = Array.from(
         page.querySelectorAll<HTMLAnchorElement>('.content a'),
       );

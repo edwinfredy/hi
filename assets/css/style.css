@@ -26,6 +26,7 @@ a:hover {text-decoration: underline;}
   object-fit: cover;
   object-position: center 25%;
   border-radius: 100px;
+  filter: drop-shadow(0 16px 24px rgba(42, 34, 15, 0.14));
 }
 .social-links {
   display: flex;
