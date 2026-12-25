@@ -4,6 +4,8 @@ body {min-height: 100vh; margin: 0; }
 main {flex: 1;}
 footer {padding: 3vh;}
 p {margin-bottom: 2em; }
+a {text-decoration: none;}
+a:hover {text-decoration: underline;}
 .page-layout {
   display: grid;
   grid-template-columns: minmax(300px, 40%) 1fr;
